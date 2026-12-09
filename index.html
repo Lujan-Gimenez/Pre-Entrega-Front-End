@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Café</title>
+    <meta name="description" content="Cafeteria de especialidad, pasteleria artesanal, pedidos online y reserva de espacio para Eventos"
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +18,7 @@
 <body>
     <header>
         <div class="Logo">
-            <a href="inicio">
+            <a href="#inicio">
                 <img src="assets/Logo/Logo_nuevo.png" alt="Logo del café" width="75">
             </a>
         </div>
@@ -26,6 +27,8 @@
 
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#" id="btn-abrir-productos">Productos</a></li>
+                <li><a href="#" id="btn-abrir-carrito">🛒 (<span id="contador-carrito">0</span>)</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             
             </ul>
@@ -57,6 +60,18 @@
                    <p>Reserva tus fechas para tus reuniones o eventos privados.</p>
                 </div>
             </div>
+        </section>
+        <section>
+             <div id="modal-productos" class="modal-productos">
+                 <div class="modal-contenido">
+                     <div class="carrito-header">
+                         <h2>Nuestro Menú para Pedidos</h2>
+                         <button id="btn-cerrar-productos" type="button" aria-label="Cerrar menú">✖</button>
+                     </div>
+                     <div id="contenedor-productos" class="servicios-contenedor">
+            <!-- script.js sigue cargando aquí tarjetas de la API -->
+                 </div>
+              </div>
         </section>
 
         <section id="reseñas">
@@ -98,14 +113,35 @@
                    </label><br>
                    <button type="submit">Enviar</button>
                </form>
-
+                 
                <div class="mapa">
                    <h3>Ubicación</h3>
-                   <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1264.4857733175454!2d-58.567829003356465!3d-34.713492338943304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sar!4v1791050484632!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                   <iframe title="Ubicacion cafeteria" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1264.4857733175454!2d-58.567829003356465!3d-34.713492338943304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses-419!2sar!4v1791050484632!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                </div>
            </div>
         </section>
+<!-- panel carrito lateral -->
+        <div id="panel-carrito" class="panel-carrito">
+             <div class="carrito-header">
+             <h3>Tu Pedido</h3>
+             <button id="btn-cerrar-carrito" type="button" aria-label="Cerrar carrito">✖</button>
+        </div>
+        <div id="lista-carrito">
+            <p>Tu carrito está vacío.</p>
+        </div>
+        <div class="carrito-resumen">
+             <h3>Total: $<span id="total-carrito">0</span></h3>
+             <div class="carrito-botones">
+                <button id="btn-vaciar" type="button">Vaciar</button>
+                <button id="btn-comprar" type="button">Finalizar Compra</button>
+             </div>
+        </div>
+        </div>
     </main>
 
+    <footer>
+        <p>© 2026 Cafetería de Especialidad - Todos los derechos reservados.</p>
+    </footer>
+<script type="module" src="script.js">  </script>
 </body>
 </html>

@@ -26,7 +26,7 @@ header {
     z-index: 1000;
 }
 
-.logo img{
+.Logo img{
     height: 75px;
     width: auto;
     display: block;
@@ -84,7 +84,7 @@ nav ul li a {
     background-color: #f7f3ed;
 }
 
-#servicios h2 {
+#servicios h2, #reseñas h2, #contacto h2, .modal-contenido h2 {
     color: #4a3b32;
     margin-bottom: 40px;
     font-size: 2.2rem;
@@ -137,12 +137,6 @@ nav ul li a {
     background-color: #fcfaf6;
 }
 
-#reseñas h2 {
-    color: #4a3b32;
-    margin-bottom: 40px;
-    font-size: 2.2rem;
-}
-
 .reseñas-contenedor {
     display: grid;
     grid-template-columns: 1fr;
@@ -179,13 +173,6 @@ nav ul li a {
 
 #contacto {
     padding: 60px 5%;
-}
-
-#contacto h2 {
-    color: #4a3b32;
-    margin-bottom: 40px;
-    text-align: center;
-    font-size: 2.2rem;
 }
 
 .contacto-contenedor {
@@ -226,7 +213,6 @@ form input, form textarea {
 
 form textarea {
     height: 50px;
-    min-height: 50px;
     resize: none;
 
 }
@@ -242,6 +228,158 @@ button {
     font-weight: bold;
     margin-top: 10px;
     text-align: center;
+}
+
+/* Ventana flotante oculta por defecto */
+.modal-productos {
+    display: none; /* Oculta los productos hasta que hagas clic arriba */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo oscuro semitransparente */
+    z-index: 1500;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Clase que agrega JavaScript para mostrarla */
+.modal-productos.activo {
+    display: flex;
+}
+
+.modal-contenido {
+    background-color: #fcfaf6;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 1050px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto; /* Permite hacer scroll interno en celulares */
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+#contenedor-productos .imagen-servicio {
+    object-position: center 65%;
+    height: 280px;
+}
+
+
+#contenedor-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch; /* Obliga a las 3 cajas blancas a medir lo mismo de alto */
+    gap: 25px;
+}
+#contenedor-productos .btn-agregar {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+    display: block;
+}
+
+#btn-cerrar-productos {
+    width: auto;
+    margin-top: 0;
+    background: transparent;
+    color: #4a3b32;
+    font-size: 0.9rem;
+    padding: 5px 10px t;
+}
+
+.precio-producto {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4a3b32;
+    margin: 10px 0 15px 0;
+}
+
+/* ventana lateral derecha deslizable */
+.panel-carrito {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Escondido fuera de la pantalla por defecto */
+    width: 350px;
+    max-width: 90vw;
+    height: 100vh;
+    background-color: #ffffff;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: right 0.3s ease;
+}
+
+.panel-carrito.activo {
+    right: 0; /* Se desliza hacia adentro al hacer clic en el carrito */
+}
+
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f4eff6;
+    padding-bottom: 15px;
+}
+
+/* Anula el width: 100% del botón del formulario solo para los botones chicos */
+#btn-cerrar-carrito,
+.controles-cantidad button {
+    width: auto;
+    margin-top: 0;
+    padding: 3px 8px;
+    font-size: 0.85rem;
+}
+
+#btn-cerrar-carrito {
+    background: transparent;
+    color: #4a3b32;
+    font-size: 1.2rem;
+}
+
+#lista-carrito {
+    flex: 1;
+    overflow-y: auto;
+    margin: 15px 0;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    gap: 8px;
+    font-size: 0.85px,
+}
+
+.controles-cantidad {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.carrito-resumen {
+    border-top: 2px solid #f4eff6;
+    padding-top: 15px;
+}
+
+.carrito-botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#btn-vaciar {
+    background-color: #c08261;
 }
 
 .mapa {
@@ -266,7 +404,7 @@ button {
 }
 
 @media (max-width: 600px) {
-    .logo img {
+    .Logo img {
         height: 50px;
     }
 
@@ -290,14 +428,24 @@ button {
 @media (min-width: 768px) {
 
     .servicios-contenedor {
-        flex-direction: row;
-        justify-content: center;
-        gap: 30px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
     }
 
     .tarjeta {
         flex: initial;
     }
+
+    #contenedor-productos .tarjeta {
+        flex: 0 1 175px; /* Reparte el ancho en 3 partes exactamente iguales */
+        max-width: 175px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* Empuja todos los botones abajo al mismo nivel */
+    }
+
     .reseñas-contenedor {
         grid-template-columns: repeat(3, 1fr);
     }

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 2,
+    "titulo": "Americano",
+    "precio": 4200,
+    "imagen": "assets/img/cafe_americano.jpg",
+    "alt": "Base de café espresso rebajado con agua caliente"
+  },
+  {
+    "id": 3,
+    "titulo": "Cappuccino",
+    "precio": 4000,
+    "imagen": "assets/img/cappuccino.jpg",
+    "alt": "Base de café expreso y leche vaporizada con espuma"
+  },
+  {
+    "id": 4,
+    "titulo": "Caramel Latte",
+    "precio": 4600,
+    "imagen": "assets/img/Caramel_Latte.jpg",
+    "alt": "Base de café espresso con leche y caramelo"
+  },
+  {
+    "id": 5,
+    "titulo": "Porción de Torta Chocolate",
+    "precio": 5200,
+    "imagen": "assets/img/torta_chocolate.jpg",
+    "alt": "Porción de torta artesanal de la casa"
+  },
+    {
+    "id": 6,
+    "titulo": "Porción de Torta Limon",
+    "precio": 5200,
+    "imagen": "assets/img/torta_limon.jpg",
+    "alt": "Porción de torta artesanal de la casa"
+  },
+  {
+    "id": 7,
+    "titulo": "Espresso",
+    "precio": 3200,
+    "imagen": "assets/img/espresso.jpg",
+    "alt": "Vaso de cafe concentrado"
+  },
+  {
+    "id": 8,
+    "titulo": "Latte Macchiato",
+    "precio": 3800,
+    "imagen": "assets/img/latte_macchiato.jpg",
+    "alt": "Vaso de cafe espresso sobre una base de abundante leche espumada"
+  },
+  {
+    "id": 9,
+    "titulo": "Cookie con Chips de Chocolate",
+    "precio": 2900,
+    "imagen": "assets/img/Cookies_chocolate.jpg",
+    "alt": "Galleta artesanal con chocolate"
+  },
+  {
+    "id": 10,
+    "titulo": "Tostada de Palta y Huevo",
+    "precio": 6800,
+    "imagen": "assets/img/tostado_palta_huevo.jpg",
+    "alt": "Pan de masa madre con palta pisada y huevo poché"
+  },
+  {
+    "id": 11,
+    "titulo": "Sándwich Tostado",
+    "precio": 5900,
+    "imagen": "assets/img/sandwich_tostado.jpg",
+    "alt": "Tostado de lechuga, tomate y queso en pan casero"
+  }
+]
